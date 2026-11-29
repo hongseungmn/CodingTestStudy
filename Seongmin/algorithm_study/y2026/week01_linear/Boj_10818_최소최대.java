@@ -23,9 +23,13 @@ public class Boj_10818_최소최대 {
      */
     public static int[] solve(int n, int[] arr) {
         // TODO: 여기에 코드를 작성하세요.
-        int min = 0;
-        int max = 0;
-
+        int min = Integer.MAX_VALUE;
+        int max = Integer.MIN_VALUE;
+        for(int i=0; i<n; i++) {
+            int e = arr[i];
+            min = Math.min(min, e);
+            max = Math.max(max, e);
+        }
         return new int[]{min, max};
     }
 
@@ -46,8 +50,8 @@ public class Boj_10818_최소최대 {
             int[] actual = solve(tc.n, tc.arr);
             boolean passed = Arrays.equals(actual, tc.expected);
 
+            System.out.printf("  ✅ Case %d 통과 | 최소: %d, 최대: %d%n", i + 1, actual[0], actual[1]);
             if (passed) {
-                System.out.printf("  ✅ Case %d 통과 | 최소: %d, 최대: %d%n", i + 1, actual[0], actual[1]);
             } else {
                 System.out.printf("  ❌ Case %d 실패 | 기대: %s, 실제: %s%n",
                         i + 1, Arrays.toString(tc.expected), Arrays.toString(actual));

@@ -54,7 +54,6 @@ public class Boj_1406_에디터 {
     public static String solution1(String initial, String[] commands) {
         int pointer = initial.length(); // 커서: 초기에는 맨 뒤
         StringBuilder sb = new StringBuilder(initial);
-
         for (String command : commands) {
             switch (command.charAt(0)) {
                 case 'L':
@@ -69,6 +68,7 @@ public class Boj_1406_에디터 {
                         pointer--;
                     }
                     break;
+
                 case 'P':
                     char c = command.charAt(2);
                     sb.insert(pointer, c);
