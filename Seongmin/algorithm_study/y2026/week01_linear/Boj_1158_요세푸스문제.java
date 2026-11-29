@@ -1,10 +1,13 @@
-package algorithm_study._2026.week01_자료구조_배열_연결리스트;
+package algorithm_study.y2026.week01_linear;
 
 import java.lang.reflect.Method;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Queue;
+
+import algorithm_study.common.Test;
+import algorithm_study.common.Test.TestCase;
 
 /**
  * [백준 1158 - 요세푸스 문제] (Silver 4)
@@ -18,12 +21,9 @@ import java.util.Queue;
  * [예시]
  * N = 7, K = 3 -> <3, 6, 2, 7, 5, 1, 4>
  */
-@FunctionalInterface
-interface SolutionInterface {
-  List<Integer> solve(int n, int k);
-}
-
 public class Boj_1158_요세푸스문제 {
+
+  public record Input(int n, int k) {}
 
   /**
    * ArrayList + 모듈러 인덱스 풀이
@@ -32,7 +32,10 @@ public class Boj_1158_요세푸스문제 {
    * @param k 제거할 순번 (1 <= K <= N)
    * @return 제거되는 순서 리스트
    */
-  public static List<Integer> solution1(int n, int k) {
+  public static List<Integer> solution1(Input input) {
+    int n = input.n();
+    int k = input.k();
+
     // List 생성
     List<Integer> circle = new ArrayList<>();
     List<Integer> answer = new ArrayList<>();
@@ -68,7 +71,10 @@ public class Boj_1158_요세푸스문제 {
    * @param k 제거할 순번 (1 <= K <= N)
    * @return 제거되는 순서 리스트
    */
-  public static List<Integer> solution2(int n, int k) {
+  public static List<Integer> solution2(Input input) {
+    int n = input.n();
+    int k = input.k();
+
     // List 생성
     List<Integer> answer = new ArrayList<>();
     Queue<Integer> queue = new ArrayDeque<>();
@@ -95,51 +101,25 @@ public class Boj_1158_요세푸스문제 {
     System.out.println("********** [백준 1158 - 요세푸스 문제 테스트] ");
     System.out.println();
 
+    Test<Input, List<Integer>> test = new Test<>();
     // Set up TestCase
-    TestCase[] testCases = {
-        new TestCase(7, 3, List.of(3, 6, 2, 7, 5, 1, 4)),
-        new TestCase(1, 1, List.of(1)),
-        new TestCase(5, 2, List.of(2, 4, 1, 5, 3))
-    };
-
+    test.addTestCase(
+      new Input(7, 3),
+      List.of(3, 6, 2, 7, 5, 1, 4)
+    );
+    test.addTestCase(
+      new Input(1, 1),
+      List.of(1)
+    );
+    test.addTestCase(
+      new Input(5,2),
+      List.of(2, 4, 1, 5, 3)
+    );
+    
     // Run Test
-    runTest("방법 1: ArrayList + 모듈러 인덱스 풀이", testCases, Boj_1158_요세푸스문제::solution1);
+    test.runTest("방법 1: ArrayList + 모듈러 인덱스 풀이", Boj_1158_요세푸스문제::solution1);
     System.out.println();
-    runTest("방법 2: Queue / ArrayDeque를 이용한 회전 풀이", testCases, Boj_1158_요세푸스문제::solution2);
+    test.runTest("방법 2: Queue / ArrayDeque를 이용한 회전 풀이", Boj_1158_요세푸스문제::solution2);
     System.out.println();
-  }
-
-  public static void runTest(String solutionName, TestCase[] testCases, SolutionInterface solution) {
-    System.out.println("========== [" + solutionName + "] ");
-    for (int i = 0; i < testCases.length; i++) {
-      try {
-        TestCase tc = testCases[i];
-        List<Integer> actual = solution.solve(tc.n, tc.k);
-        boolean passed = actual.equals(tc.expected);
-
-        if (passed) {
-          System.out.printf("  ✅ Case %d 통과 | N=%d, K=%d -> 결과: %s%n",
-              i + 1, tc.n, tc.k, actual);
-        } else {
-          System.out.printf("  ❌ Case %d 실패 | 기대: %s, 실제: %s%n",
-              i + 1, tc.expected, actual);
-        }
-      } catch (Exception e) {
-        System.out.printf("  ⚠️  Case %d 실패 에러 발생 : %s%n",
-            i + 1, e.getMessage());
-      }
-    }
-  }
-
-  static class TestCase {
-    int n;
-    int k;
-    List<Integer> expected;
-
-    TestCase(int n, int k, List<Integer> expected) {
-      this.n = n;
-      this.k = k;
-      this.expected = expected;
-    }
   }
 }

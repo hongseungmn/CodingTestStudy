@@ -1,4 +1,4 @@
-package algorithm_study._2026.week01_자료구조_배열_연결리스트;
+package algorithm_study.y2026.week01_linear;
 
 import java.util.Arrays;
 

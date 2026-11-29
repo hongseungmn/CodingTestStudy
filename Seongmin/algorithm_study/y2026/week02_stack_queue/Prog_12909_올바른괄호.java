@@ -1,4 +1,4 @@
-package algorithm_study._2026.week02_스택_큐_덱;
+package algorithm_study.y2026.week02_stack_queue;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -15,7 +15,7 @@ import java.util.Deque;
  * - 문자열 s의 길이: 100,000 이하의 자연수 (O(N) 또는 O(N log N)으로 해결해야 함)
  * - 문자열 s는 '(' 또는 ')' 로만 이루어져 있습니다.
  */
-public class prog_12909_올바른괄호 {
+public class Prog_12909_올바른괄호 {
 
     /**
      * 접근 1. 스택(ArrayDeque)을 활용한 정석 풀이
@@ -71,7 +71,7 @@ public class prog_12909_올바른괄호 {
     // 🧪 셀프 테스트 실행기 (JUnit 없이 바로 실행)
     // ==========================================
     public static void main(String[] args) {
-        prog_12909_올바른괄호 solver = new prog_12909_올바른괄호();
+        Prog_12909_올바른괄호 solver = new Prog_12909_올바른괄호();
 
         TestCase[] testCases = {
             new TestCase("()()", true),

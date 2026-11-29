@@ -1,4 +1,4 @@
-package algorithm_study._2026.week01_자료구조_배열_연결리스트;
+package algorithm_study.y2026.week01_linear;
 
 import java.util.Arrays;
 
@@ -13,7 +13,7 @@ import java.util.Arrays;
  * - 1 <= N <= 1,000,000 -> O(N)으로 1회 순회하며 해결해야 함
  * - 모든 정수는 -1,000,000보다 크거나 같고, 1,000,000보다 작거나 같은 정수이다.
  */
-public class boj_10818_최소최대 {
+public class Boj_10818_최소최대 {
 
     /**
      * [TODO] 직접 구현해보세요!
