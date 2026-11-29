@@ -26,8 +26,34 @@ public class boj_1406_에디터 {
      * @return 모든 명령어를 수행한 후의 문자열
      */
     public static String solve(String initial, String[] commands) {
-        // TODO: 여기에 코드를 작성하세요.
-        return "";
+        int pointer = initial.length();
+        StringBuilder sb = new StringBuilder(initial);
+
+        for(String command : commands) {
+            switch (command.charAt(0)) {
+                case 'L':
+                    pointer--;
+                    if(pointer < 0) pointer = 0;
+                    break;
+                case 'D':
+                    pointer++;
+                    if(pointer > sb.length() -1) pointer = sb.length() - 1;
+                    break;
+                case 'B':
+                    if(pointer )
+                    sb.deleteCharAt(pointer);
+                    pointer--;
+                    break;
+                case 'P':
+                    char appendChar = command.charAt(2);
+                    sb.insert(pointer - 1 < 0 ? 0 : pointer , appendChar);
+                    pointer++;
+                    break;
+            }
+        }
+
+
+        return sb.toString();
     }
 
     // ==========================================

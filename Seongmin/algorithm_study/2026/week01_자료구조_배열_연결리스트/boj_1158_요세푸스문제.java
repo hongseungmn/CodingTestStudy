@@ -36,17 +36,15 @@ public class boj_1158_요세푸스문제 {
 
     int removeIndex = k - 1;
     while(!circle.isEmpty()) {
-      System.out.println("제거할 인덱스 before: " + removeIndex);
-      removeIndex = removeIndex > circle.size() - 1 ? 0 : removeIndex;
-      if(removeIndex < 0) removeIndex = 0;
-      System.out.println("제거할 인덱스 : " + removeIndex);
+      
+      //1. 현재 유효한 인덱스 범위(0 ~ circle.size() - 1)로 맞추기
       int remove = circle.remove(removeIndex);
       answer.add(remove);
 
-      for(int e : circle) System.out.printf("%d ", e);
-      System.out.println();
-      removeIndex = removeIndex + k - 1;
-
+      //2. 원소가 남아 있다면 다음 제거 인덱스를 원형(나머지 연산)으로 계산하기
+      if(!circle.isEmpty()) {
+        removeIndex = (removeIndex + k - 1) % circle.size();/* 여기에 k-1 이동과 % circle.size() 적용 */
+      }
       System.out.println("제거할 인덱스 after : " + removeIndex);
     }
 
