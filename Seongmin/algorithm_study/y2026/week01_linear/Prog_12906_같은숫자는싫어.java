@@ -1,6 +1,8 @@
 package algorithm_study.y2026.week01_linear;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 /**
  * [프로그래머스 Lv.1 - 같은 숫자는 싫어]
@@ -23,8 +25,18 @@ public class Prog_12906_같은숫자는싫어 {
      * @return 연속된 중복이 제거된 배열
      */
     public int[] solution(int[] arr) {
-        // TODO: 여기에 코드를 작성하세요.
-        return new int[]{};
+        List<Integer> answer = new ArrayList<>();
+        for(int i=0; i<arr.length; i++) {
+            if(i==0) {
+                answer.add(arr[i]);
+                continue;
+            };
+            int before = arr[i-1];
+            if(arr[i] != before) {
+                answer.add(arr[i]);
+            }
+        }
+        return answer.stream().mapToInt(Integer::intValue).toArray();
     }
 
     // ==========================================
