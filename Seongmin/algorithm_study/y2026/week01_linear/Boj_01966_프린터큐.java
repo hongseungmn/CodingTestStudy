@@ -54,8 +54,10 @@ public class Boj_01966_프린터큐 {
       boolean hasHigher = false;
 
       for(int[] e : queue) {
-        if(current[1] < e[1]) hasHigher = true;
-        break;
+        if(current[1] < e[1]) {
+          hasHigher = true;
+          break;
+        }
       }
 
       if(hasHigher) {
